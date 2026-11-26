@@ -1,0 +1,32 @@
+{
+    "name": "laveroadmin/cache-manager",
+    "title": {
+        "en": "Cache & System Optimizer",
+        "ru": "Кэш и оптимизация"
+    },
+    "description": {
+        "en": "Clear/warm Laravel caches, flush OPcache, and run storage:link from the admin panel without SSH.",
+        "ru": "Очистка и прогрев кэша Laravel, сброс OPcache и создание storage:link из админки без SSH."
+    },
+    "category": "system",
+    "icon": "icon-bolt",
+    "version": "1.0.0",
+    "author": {"name": "Aleksandr Kireev", "email": "hello@bespredel.name", "url": "https://bespredel.name"},
+    "github": "https://github.com/LaveroAdmin/cache-manager",
+    "setup": {
+        "commands": [
+            {
+                "cmd": "php artisan admin:import cache-manager",
+                "desc": {"en": "Import Cache Manager menu and permissions", "ru": "Импорт меню и прав доступа"}
+            }
+        ],
+        "config": {"file": "config/admin.php", "code": "'cache-manager' => [\n    'enable' => true,\n],"},
+        "requirements": {"en": ["PHP >= 8.1"], "ru": ["PHP >= 8.1"]},
+        "notes": {
+            "en": ["Runs Artisan::call() directly in PHP without proc_open/exec, ideal for shared hosting."],
+            "ru": ["Выполняет Artisan::call() напрямую в PHP без proc_open/exec — идеально для обычного хостинга."]
+        }
+    },
+    "key": "cache-manager",
+    "compatibility": {"php": ">=8.1", "laravel": "^10.0 || ^11.0 || ^12.0 || ^13.0", "admin": "^1.0", "extensions": ["pdo"]}
+}
