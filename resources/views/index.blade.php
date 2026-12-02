@@ -37,7 +37,6 @@
 @php
     $opcache = $diagnostics['opcache'];
     $viewsStats = $diagnostics['views_stats'];
-    $storageLink = $diagnostics['storage_link'];
     $activeStore = $diagnostics['active_store'];
 @endphp
 
@@ -128,12 +127,7 @@
                 <div class="fs-5 fw-bold" id="cm-stat-entries">{{ $browse['stats']['total'] ?? 0 }}</div>
                 <div class="small text-muted mt-1">
                     <span id="cm-stat-size">{{ $browse['stats']['size'] ?? '0 B' }}</span> ·
-                    Storage link:
-                    @if($storageLink['exists'])
-                        <span class="text-success fw-semibold">OK</span>
-                    @else
-                        <span class="text-warning fw-semibold">Missing</span>
-                    @endif
+                    {{ trans('lavero-admin-cache::cache.expired_count') }}: <strong id="cm-stat-expired">{{ $browse['stats']['expired'] ?? 0 }}</strong>
                 </div>
             </div>
         </div>
@@ -288,9 +282,6 @@
                         <div class="d-flex flex-wrap gap-2">
                             <button type="button" class="btn btn-sm btn-outline-info btn-cache-action" data-action="opcache_reset">
                                 <i class="icon-sync me-1"></i> OPcache Reset
-                            </button>
-                            <button type="button" class="btn btn-sm btn-outline-success btn-cache-action" data-action="storage_link">
-                                <i class="icon-link me-1"></i> storage:link
                             </button>
                             <button type="button" class="btn btn-sm btn-outline-warning btn-cache-action" data-action="prune_expired">
                                 <i class="icon-broom me-1"></i> {{ trans('lavero-admin-cache::cache.prune_expired') }}
@@ -508,11 +499,13 @@
         const notice = document.getElementById('cm-browse-notice');
         const statEntries = document.getElementById('cm-stat-entries');
         const statSize = document.getElementById('cm-stat-size');
+        const statExpired = document.getElementById('cm-stat-expired');
         const expBadge = document.getElementById('cm-expired-badge');
 
         if (notice) notice.classList.toggle('d-none', !!browse.supported);
         if (statEntries && browse.stats) statEntries.textContent = browse.stats.total;
         if (statSize && browse.stats) statSize.textContent = browse.stats.size;
+        if (statExpired && browse.stats) statExpired.textContent = browse.stats.expired;
         if (expBadge && browse.stats) expBadge.textContent = labels.expiredCount + ': ' + browse.stats.expired;
 
         if (!tbody) return;

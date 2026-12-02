@@ -51,7 +51,6 @@ class CacheController extends Controller
             'view_clear'     => 'view:clear',
             'event_cache'    => 'event:cache',
             'event_clear'    => 'event:clear',
-            'storage_link'   => 'storage:link',
         ];
 
         try {

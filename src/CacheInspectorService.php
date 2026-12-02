@@ -50,7 +50,6 @@ class CacheInspectorService
             'artifacts'      => $this->getArtifacts(),
             'stores'         => $this->getStores($defaultStore),
             'views_stats'    => $this->getCompiledViewsStats(),
-            'storage_link'   => $this->getStorageLinkStatus(),
         ];
     }
 
@@ -194,22 +193,6 @@ class CacheInspectorService
             'count' => $count,
             'size'  => $this->formatBytes($bytes),
             'path'  => str_replace(base_path().DIRECTORY_SEPARATOR, '', $path),
-        ];
-    }
-
-    /**
-     * Check public/storage symlink status.
-     */
-    public function getStorageLinkStatus(): array
-    {
-        $link = public_path('storage');
-        $isLink = is_link($link);
-        $isDir = is_dir($link);
-
-        return [
-            'exists' => $isLink || $isDir,
-            'is_link' => $isLink,
-            'target' => $isLink ? (@readlink($link) ?: '') : '',
         ];
     }
 

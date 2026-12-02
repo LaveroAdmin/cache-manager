@@ -23,11 +23,11 @@ php artisan admin:import cache-manager
   - Prune only expired entries on `file` and `database` stores without flushing active cache
 - **Diagnostics & Multi-Store View**:
   - Live self-test (`put` / `get` / `forget` roundtrip with latency measurement in ms)
-  - Inspect `bootstrap/cache/*` files (config, routes, events, packages, services), compiled Blade views count/size, and `public/storage` symlink status
+  - Inspect `bootstrap/cache/*` files (config, routes, events, packages, services) and compiled Blade views count/size
   - Deep PHP OPcache metrics (memory progress bar, hit rate, cached scripts, `validate_timestamps`, `revalidate_freq`, JIT)
   - View all configured cache stores (`config('cache.stores')`) and switch between them
 - **Optimization & Maintenance Commands**:
-  - One-click `optimize` / `optimize:clear`, `config`, `route`, `view`, `event` cache/clear, `storage:link`, `opcache_reset()`, `cache:clear`, and per-store `flush()` (with confirmation prompts)
+  - One-click `optimize` / `optimize:clear`, `config`, `route`, `view`, `event` cache/clear, `opcache_reset()`, `cache:clear`, and per-store `flush()` (with confirmation prompts)
 - **Shared-Hosting Friendly**: Runs natively in PHP without `proc_open` or `exec`
 - **Full Localization**: English and Russian (`en` / `ru`)
 
