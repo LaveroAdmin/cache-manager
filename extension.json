@@ -10,18 +10,35 @@
     },
     "category": "system",
     "icon": "icon-bolt",
-    "version": "1.1.1",
-    "author": {"name": "Aleksandr Kireev", "email": "hello@bespredel.name", "url": "https://bespredel.name"},
+    "version": "1.1.2",
+    "author": {
+        "name": "Aleksandr Kireev",
+        "email": "hello@bespredel.name",
+        "url": "https://bespredel.name"
+    },
     "github": "https://github.com/LaveroAdmin/cache-manager",
     "setup": {
         "commands": [
             {
                 "cmd": "php artisan admin:import cache-manager",
-                "desc": {"en": "Import Cache Manager menu and permissions", "ru": "Импорт меню и прав доступа"}
+                "desc": {
+                    "en": "Import Cache Manager menu and permissions",
+                    "ru": "Импорт меню и прав доступа"
+                }
             }
         ],
-        "config": {"file": "config/admin.php", "code": "'cache-manager' => [\n    'enable' => true,\n],"},
-        "requirements": {"en": ["PHP >= 8.1"], "ru": ["PHP >= 8.1"]},
+        "config": {
+            "file": "config/admin.php",
+            "code": "'cache-manager' => [\n    'enable' => true,\n],"
+        },
+        "requirements": {
+            "en": [
+                "PHP >= 8.1"
+            ],
+            "ru": [
+                "PHP >= 8.1"
+            ]
+        },
         "notes": {
             "en": [
                 "Runs Artisan::call() directly in PHP without proc_open/exec, ideal for shared hosting.",
@@ -34,5 +51,12 @@
         }
     },
     "key": "cache-manager",
-    "compatibility": {"php": ">=8.1", "laravel": "^10.0 || ^11.0 || ^12.0 || ^13.0", "admin": "^1.0", "extensions": ["pdo"]}
+    "compatibility": {
+        "php": ">=8.1",
+        "laravel": "^10.0 || ^11.0 || ^12.0 || ^13.0",
+        "admin": "^1.0",
+        "extensions": [
+            "pdo"
+        ]
+    }
 }

@@ -281,7 +281,7 @@ class CacheInspectorService
             if (count($items) < $limit) {
                 $rawContent = $size <= 65536 ? (@file_get_contents($filePath) ?: '') : '';
                 $payload = strlen($rawContent) > 10 ? substr($rawContent, 10) : '';
-                $preview = $payload !== '' ? $this->buildPreview($this->safeUnserialize($payload)) : '(large payload: '.$this->formatBytes($size).')';
+                $preview = $payload !== '' ? $this->buildPreview($this->safeUnserialize($payload), $relative) : '(large payload: '.$this->formatBytes($size).')';
 
                 $items[] = [
                     'id'         => $relative,
@@ -364,7 +364,7 @@ class CacheInspectorService
                 'expires_at' => $isForever ? 'Forever' : date('Y-m-d H:i:s', $exp),
                 'ttl'        => $isForever ? -1 : max(0, $exp - $now),
                 'expired'    => $isExpired,
-                'preview'    => $this->buildPreview($decoded),
+                'preview'    => $this->buildPreview($decoded, (string) $row->key),
             ];
         }
 
@@ -442,7 +442,7 @@ class CacheInspectorService
                     'expires_at' => $ttl < 0 ? 'Forever' : date('Y-m-d H:i:s', time() + $ttl),
                     'ttl'        => $ttl,
                     'expired'    => false,
-                    'preview'    => $this->buildPreview($decoded),
+                    'preview'    => $this->buildPreview($decoded, (string) $row->key),
                 ];
             }
 
@@ -699,6 +699,10 @@ class CacheInspectorService
 
     protected function isSensitiveKey(string $key): bool
     {
+        if (class_exists(\LaveroAdmin\Admin\Support\SensitiveDataRedactor::class)) {
+            return \LaveroAdmin\Admin\Support\SensitiveDataRedactor::isSensitiveKey($key, self::SENSITIVE_KEY_FRAGMENTS);
+        }
+
         $lower = strtolower($key);
         foreach (self::SENSITIVE_KEY_FRAGMENTS as $fragment) {
             if (str_contains($lower, $fragment)) {
@@ -735,9 +739,9 @@ class CacheInspectorService
         return $value;
     }
 
-    protected function buildPreview(mixed $value): string
+    protected function buildPreview(mixed $value, string $key = ''): string
     {
-        $sanitized = $this->sanitizeValue('', $value);
+        $sanitized = $this->sanitizeValue($key, $value);
         $text = is_scalar($sanitized) || $sanitized === null
             ? (is_bool($sanitized) ? ($sanitized ? 'true' : 'false') : (string) ($sanitized ?? 'null'))
             : (json_encode($sanitized, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?: '');
