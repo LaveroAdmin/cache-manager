@@ -126,7 +126,7 @@
 
 <!-- Main Tabs -->
 <div class="card">
-    <div class="card-header pb-0 border-bottom-0">
+    <div class="card-header">
         <ul class="nav nav-tabs card-header-tabs" role="tablist">
             <li class="nav-item" role="presentation">
                 <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#cm-tab-explorer" type="button" role="tab">
