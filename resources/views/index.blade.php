@@ -150,7 +150,7 @@
         <!-- TAB 1: Cache Explorer & Key Lookup -->
         <div class="tab-pane fade show active" id="cm-tab-explorer" role="tabpanel">
             <!-- Direct Key Lookup -->
-            <div class="row g-2 align-items-center mb-3 p-3 bg-light rounded border cm-toolbar-controls">
+            <div class="row g-2 align-items-center mb-3 p-3 rounded border cm-toolbar-controls" style="background: var(--la-surface-subtle);">
                 <div class="col-md-5">
                     <input type="text" id="cm-lookup-key" class="form-control form-control-sm font-monospace" placeholder="{{ trans('lavero-admin-cache::cache.lookup_placeholder') }}">
                 </div>
@@ -181,7 +181,7 @@
                     </button>
                 </div>
                 <div class="d-flex flex-wrap align-items-center gap-2">
-                    <span class="badge bg-warning text-dark" id="cm-expired-badge">
+                    <span class="la-badge la-badge--warning" id="cm-expired-badge">
                         {{ trans('lavero-admin-cache::cache.expired_count') }}: {{ $browse['stats']['expired'] ?? 0 }}
                     </span>
                     <button type="button" class="btn btn-sm btn-outline-warning btn-cache-action" data-action="prune_expired">
@@ -210,7 +210,7 @@
                         @forelse($browse['items'] as $item)
                             <tr>
                                 <td class="cm-key-cell">{{ $item['key'] }}</td>
-                                <td><span class="badge bg-light text-dark border">{{ $item['type'] }}</span></td>
+                                <td><span class="la-badge la-badge--neutral">{{ $item['type'] }}</span></td>
                                 <td class="small text-muted">{{ $item['size'] }}</td>
                                 <td class="small">
                                     {{ $item['expires_at'] }}
@@ -367,7 +367,7 @@
                                             {{ $s['name'] }}
                                             @if($s['is_default'])<span class="badge bg-primary ms-1">default</span>@endif
                                         </td>
-                                        <td><span class="badge bg-light text-dark border font-monospace">{{ $s['driver'] }}</span></td>
+                                        <td><span class="la-badge la-badge--neutral font-monospace">{{ $s['driver'] }}</span></td>
                                         <td class="small text-muted text-break">{{ $s['details'] }}</td>
                                         <td class="text-end text-nowrap">
                                             <button type="button" class="btn btn-xs btn-outline-primary cm-switch-store" data-store="{{ $s['name'] }}">
@@ -521,7 +521,7 @@
 
             const tdType = document.createElement('td');
             const typeBadge = document.createElement('span');
-            typeBadge.className = 'badge bg-light text-dark border';
+            typeBadge.className = 'la-badge la-badge--neutral';
             typeBadge.textContent = item.type;
             tdType.appendChild(typeBadge);
 
@@ -609,7 +609,7 @@
                     d.expires_at ? ('Expires: ' + d.expires_at) : null
                 ].filter(Boolean).forEach(txt => {
                     const b = document.createElement('span');
-                    b.className = 'badge bg-light text-dark border';
+                    b.className = 'la-badge la-badge--neutral';
                     b.textContent = txt;
                     meta.appendChild(b);
                 });
