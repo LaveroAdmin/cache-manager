@@ -41,94 +41,84 @@
 @endphp
 
 <!-- Top Toolbar: Active Store + Self-Test -->
-<div class="card mb-3">
-    <div class="card-body py-2 px-3 d-flex flex-wrap align-items-center justify-content-between gap-2 cm-toolbar-controls">
-        <div class="d-flex flex-wrap align-items-center gap-2">
-            <span class="small fw-semibold text-muted">{{ trans('lavero-admin-cache::cache.active_store') }}:</span>
-            <select id="cm-store-select" class="form-select form-select-sm" style="width: auto; min-width: 170px;">
-                @foreach($diagnostics['stores'] as $s)
-                    <option value="{{ $s['name'] }}" @if($s['name'] === $activeStore) selected @endif>
-                        {{ $s['name'] }} ({{ $s['driver'] }})@if($s['is_default']) — default @endif
-                    </option>
-                @endforeach
-            </select>
-            @if($diagnostics['cache_prefix'] !== '')
-                <span class="badge bg-light text-dark border font-monospace">prefix: {{ $diagnostics['cache_prefix'] }}</span>
-            @endif
-        </div>
-        <div class="d-flex flex-wrap align-items-center gap-2">
-            <button type="button" class="btn btn-sm btn-outline-primary" id="cm-btn-selftest">
-                <i class="icon-check-circle me-1"></i> {{ trans('lavero-admin-cache::cache.self_test') }}
-            </button>
-            <button type="button" class="btn btn-sm btn-primary" id="cm-btn-new-key">
-                <i class="icon-plus me-1"></i> {{ trans('lavero-admin-cache::cache.set_key') }}
-            </button>
-        </div>
+<div class="la-toolbar cm-toolbar-controls">
+    <div class="la-toolbar-group">
+        <span class="small fw-semibold text-muted">{{ trans('lavero-admin-cache::cache.active_store') }}:</span>
+        <select id="cm-store-select" class="form-select form-select-sm" style="width: auto; min-width: 170px;">
+            @foreach($diagnostics['stores'] as $s)
+                <option value="{{ $s['name'] }}" @if($s['name'] === $activeStore) selected @endif>
+                    {{ $s['name'] }} ({{ $s['driver'] }})@if($s['is_default']) — default @endif
+                </option>
+            @endforeach
+        </select>
+        @if($diagnostics['cache_prefix'] !== '')
+            <span class="la-badge la-badge--neutral font-monospace">prefix: {{ $diagnostics['cache_prefix'] }}</span>
+        @endif
+    </div>
+    <div class="la-toolbar-group">
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="cm-btn-selftest">
+            <i class="icon-check-circle me-1"></i> {{ trans('lavero-admin-cache::cache.self_test') }}
+        </button>
+        <button type="button" class="btn btn-sm btn-primary" id="cm-btn-new-key">
+            <i class="icon-plus me-1"></i> {{ trans('lavero-admin-cache::cache.set_key') }}
+        </button>
     </div>
 </div>
 
 <!-- Summary Cards -->
-<div class="row g-3 mb-4">
+<div class="row g-3 mb-3">
     <div class="col-md-3 col-6">
-        <div class="card cm-stat-card h-100">
-            <div class="card-body">
-                <div class="small text-muted mb-1">{{ trans('lavero-admin-cache::cache.driver') }}</div>
-                <div class="fs-5 fw-bold font-monospace">{{ $diagnostics['cache_driver'] }}</div>
-                <div class="small text-muted mt-1">
-                    Session: <span class="font-monospace">{{ $diagnostics['session_driver'] }}</span> ·
-                    Queue: <span class="font-monospace">{{ $diagnostics['queue_driver'] }}</span>
-                </div>
+        <div class="la-kpi cm-stat-card">
+            <div class="la-kpi__label">{{ trans('lavero-admin-cache::cache.driver') }}</div>
+            <div class="la-kpi__value font-monospace" style="font-size:1.25rem;">{{ $diagnostics['cache_driver'] }}</div>
+            <div class="small text-muted">
+                Session: <span class="font-monospace">{{ $diagnostics['session_driver'] }}</span> ·
+                Queue: <span class="font-monospace">{{ $diagnostics['queue_driver'] }}</span>
             </div>
         </div>
     </div>
     <div class="col-md-3 col-6">
-        <div class="card cm-stat-card h-100">
-            <div class="card-body">
-                <div class="small text-muted mb-1">{{ trans('lavero-admin-cache::cache.compiled_caches') }}</div>
-                <div class="d-flex flex-wrap gap-1 mt-1">
-                    @php
-                        $configCached = collect($diagnostics['artifacts'])->firstWhere('key', 'config')['exists'] ?? false;
-                        $routesCached = collect($diagnostics['artifacts'])->firstWhere('key', 'routes')['exists'] ?? false;
-                        $eventsCached = collect($diagnostics['artifacts'])->firstWhere('key', 'events')['exists'] ?? false;
-                    @endphp
-                    <span class="badge {{ $configCached ? 'bg-success' : 'bg-secondary' }}">Config: {{ $configCached ? 'ON' : 'OFF' }}</span>
-                    <span class="badge {{ $routesCached ? 'bg-success' : 'bg-secondary' }}">Routes: {{ $routesCached ? 'ON' : 'OFF' }}</span>
-                    <span class="badge {{ $eventsCached ? 'bg-success' : 'bg-secondary' }}">Events: {{ $eventsCached ? 'ON' : 'OFF' }}</span>
-                </div>
-                <div class="small text-muted mt-2">
-                    Views: <strong>{{ $viewsStats['count'] }}</strong> ({{ $viewsStats['size'] }})
-                </div>
+        <div class="la-kpi cm-stat-card">
+            <div class="la-kpi__label">{{ trans('lavero-admin-cache::cache.compiled_caches') }}</div>
+            <div class="d-flex flex-wrap gap-1 mt-1">
+                @php
+                    $configCached = collect($diagnostics['artifacts'])->firstWhere('key', 'config')['exists'] ?? false;
+                    $routesCached = collect($diagnostics['artifacts'])->firstWhere('key', 'routes')['exists'] ?? false;
+                    $eventsCached = collect($diagnostics['artifacts'])->firstWhere('key', 'events')['exists'] ?? false;
+                @endphp
+                <span class="badge {{ $configCached ? 'bg-success' : 'bg-secondary' }}">Config: {{ $configCached ? 'ON' : 'OFF' }}</span>
+                <span class="badge {{ $routesCached ? 'bg-success' : 'bg-secondary' }}">Routes: {{ $routesCached ? 'ON' : 'OFF' }}</span>
+                <span class="badge {{ $eventsCached ? 'bg-success' : 'bg-secondary' }}">Events: {{ $eventsCached ? 'ON' : 'OFF' }}</span>
+            </div>
+            <div class="small text-muted">
+                Views: <strong>{{ $viewsStats['count'] }}</strong> ({{ $viewsStats['size'] }})
             </div>
         </div>
     </div>
     <div class="col-md-3 col-6">
-        <div class="card cm-stat-card h-100">
-            <div class="card-body">
-                <div class="small text-muted mb-1">OPcache</div>
-                @if(!empty($opcache['enabled']))
-                    <div class="fs-5 fw-bold">{{ $opcache['used_mb'] }} / {{ $opcache['total_mb'] }} MB</div>
-                    <div class="progress mt-2" style="height: 5px;">
-                        <div class="progress-bar bg-primary" style="width: {{ min(100, $opcache['memory_percent']) }}%"></div>
-                    </div>
-                    <div class="small text-muted mt-1">
-                        Hit rate: <strong>{{ $opcache['hit_rate'] }}%</strong> · {{ $opcache['cached_scripts'] }} scripts
-                    </div>
-                @else
-                    <div class="fs-5 fw-bold text-muted">OFF</div>
-                    <div class="small text-muted mt-1">{{ trans('lavero-admin-cache::cache.opcache_unavailable') }}</div>
-                @endif
-            </div>
+        <div class="la-kpi cm-stat-card">
+            <div class="la-kpi__label">OPcache</div>
+            @if(!empty($opcache['enabled']))
+                <div class="la-kpi__value" style="font-size:1.25rem;">{{ $opcache['used_mb'] }} / {{ $opcache['total_mb'] }} MB</div>
+                <div class="progress" style="height: 5px;">
+                    <div class="progress-bar bg-primary" style="width: {{ min(100, $opcache['memory_percent']) }}%"></div>
+                </div>
+                <div class="small text-muted">
+                    Hit rate: <strong>{{ $opcache['hit_rate'] }}%</strong> · {{ $opcache['cached_scripts'] }} scripts
+                </div>
+            @else
+                <div class="la-kpi__value text-muted" style="font-size:1.25rem;">OFF</div>
+                <div class="small text-muted">{{ trans('lavero-admin-cache::cache.opcache_unavailable') }}</div>
+            @endif
         </div>
     </div>
     <div class="col-md-3 col-6">
-        <div class="card cm-stat-card h-100">
-            <div class="card-body">
-                <div class="small text-muted mb-1">{{ trans('lavero-admin-cache::cache.stored_entries') }}</div>
-                <div class="fs-5 fw-bold" id="cm-stat-entries">{{ $browse['stats']['total'] ?? 0 }}</div>
-                <div class="small text-muted mt-1">
-                    <span id="cm-stat-size">{{ $browse['stats']['size'] ?? '0 B' }}</span> ·
-                    {{ trans('lavero-admin-cache::cache.expired_count') }}: <strong id="cm-stat-expired">{{ $browse['stats']['expired'] ?? 0 }}</strong>
-                </div>
+        <div class="la-kpi cm-stat-card">
+            <div class="la-kpi__label">{{ trans('lavero-admin-cache::cache.stored_entries') }}</div>
+            <div class="la-kpi__value" id="cm-stat-entries">{{ $browse['stats']['total'] ?? 0 }}</div>
+            <div class="small text-muted">
+                <span id="cm-stat-size">{{ $browse['stats']['size'] ?? '0 B' }}</span> ·
+                {{ trans('lavero-admin-cache::cache.expired_count') }}: <strong id="cm-stat-expired">{{ $browse['stats']['expired'] ?? 0 }}</strong>
             </div>
         </div>
     </div>
@@ -259,7 +249,7 @@
                     <div class="border rounded p-3 h-100">
                         <h6 class="fw-bold mb-2">{{ trans('lavero-admin-cache::cache.group_optimize') }}</h6>
                         <div class="d-flex flex-wrap gap-2">
-                            <button type="button" class="btn btn-sm btn-success btn-cache-action" data-action="optimize">
+                            <button type="button" class="btn btn-sm btn-soft-success btn-cache-action" data-action="optimize">
                                 <i class="icon-rocket me-1"></i> optimize
                             </button>
                             <button type="button" class="btn btn-sm btn-primary btn-cache-action" data-action="optimize_clear">
@@ -280,13 +270,13 @@
                     <div class="border rounded p-3 h-100">
                         <h6 class="fw-bold mb-2">{{ trans('lavero-admin-cache::cache.group_maintenance') }}</h6>
                         <div class="d-flex flex-wrap gap-2">
-                            <button type="button" class="btn btn-sm btn-outline-info btn-cache-action" data-action="opcache_reset">
+                            <button type="button" class="btn btn-sm btn-soft-info btn-cache-action" data-action="opcache_reset">
                                 <i class="icon-sync me-1"></i> OPcache Reset
                             </button>
-                            <button type="button" class="btn btn-sm btn-outline-warning btn-cache-action" data-action="prune_expired">
+                            <button type="button" class="btn btn-sm btn-soft-warning btn-cache-action" data-action="prune_expired">
                                 <i class="icon-broom me-1"></i> {{ trans('lavero-admin-cache::cache.prune_expired') }}
                             </button>
-                            <button type="button" class="btn btn-sm btn-outline-danger btn-cache-action" data-action="cache_clear" data-confirm="1">
+                            <button type="button" class="btn btn-sm btn-soft-danger btn-cache-action" data-action="cache_clear" data-confirm="1">
                                 <i class="icon-trash me-1"></i> cache:clear
                             </button>
                             <button type="button" class="btn btn-sm btn-danger btn-cache-action" data-action="flush_store" data-confirm="1">
