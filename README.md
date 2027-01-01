@@ -31,6 +31,16 @@ php artisan admin:import cache-manager
 - **Shared-Hosting Friendly**: Runs natively in PHP without `proc_open` or `exec`
 - **Full Localization**: English and Russian (`en` / `ru`)
 
+## Publishing
+
+Publish extension resources safely for customization:
+
+```bash
+php artisan admin:publish cache-manager
+php artisan vendor:publish --tag=lavero-admin-cache-manager-views
+php artisan vendor:publish --tag=lavero-admin-cache-manager-lang
+```
+
 ## License
 
 The MIT License (MIT). See [LICENSE](LICENSE).
